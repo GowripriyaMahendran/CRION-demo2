@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crion Technologies | Agentic Digital Twin Platform</title>
+<meta name="claude:search" content="Marketing website for Crion Technologies and its CLONOS digital twin platform for industrial asset management. A dark, scroll-driven 3D journey where a wireframe plant twin reacts to the mouse and scroll. Includes AI agent tabs, product links and a working contact section. Similar to an Awwwards-style WebGL storytelling site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CLONOS 3D digital twin platform for industrial asset management, predictive maintenance, AR and VR training.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080F;--fg:#E6ECF7;--mut:#8E9BB5;--ac:#3BE0FF;--am:#FFB547;--ln:rgba(120,160,255,.18);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;margin:0;line-height:1}
+.mo{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;color:var(--ac);text-transform:uppercase}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header,main,footer{position:relative;z-index:2}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:28px;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 16px;background:linear-gradient(#05080Fcc,transparent)}
+.lg{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:.2em;text-decoration:none}
+.lg i{color:var(--ac);font-style:normal}
+nav{display:flex;gap:26px;flex:1;font-size:14.5px}
+nav a{text-decoration:none;color:#C3CEE3;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:.35s}
+nav a:hover::after{transform:scaleX(1)}
+.bt{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;background:var(--ac);color:#04101F;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.bt:hover{box-shadow:0 0 40px rgba(59,224,255,.45)}
+.bt.g{background:none;color:var(--fg);border:1px solid rgba(230,236,247,.3)}
+#pg{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;z-index:60}
+#ch{position:fixed;right:5vw;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:30}
+#cu{position:fixed;left:0;top:0;width:34px;height:34px;border:1px solid var(--ac);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:screen}
+#cu.h{width:72px;height:72px;background:rgba(59,224,255,.14)}
+@media(hover:none){#cu{display:none}}
+#ld{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:5vw;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+#ld.out{transform:translateY(-100%)}
+#cn{font:700 clamp(80px,18vw,240px)/.8 'Space Grotesk',sans-serif}
+.sec{min-height:100vh;display:flex;align-items:center;padding:120px 5vw}
+.sec.r{justify-content:flex-end}
+.pn{width:min(600px,100%);padding:34px;border:1px solid var(--ln);border-radius:22px;background:rgba(7,12,22,.62);backdrop-filter:blur(14px)}
+.pn.w{width:min(1100px,100%)}
+h2{font-size:clamp(32px,4.6vw,60px);margin:14px 0 18px;letter-spacing:-.02em}
+p{color:#AEBBD3;margin:0 0 16px}
+h1{font-size:clamp(46px,9vw,132px);letter-spacing:-.035em;line-height:.95;font-weight:700}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln span{display:block;transform:translateY(110%);transition:1.2s cubic-bezier(.2,.8,.2,1) var(--d)}
+.go .ln span{transform:none}
+.ac{color:var(--ac)}
+.rv{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--ln);padding:18px 0;background:rgba(5,8,15,.78);font:500 clamp(22px,3.6vw,44px) 'Space Grotesk',sans-serif;color:#C3CEE3}
+.mq div{display:inline-block;animation:mq 34s linear infinite}
+.mq b{color:var(--ac);margin:0 .6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.cd{display:block;text-decoration:none;padding:22px;border:1px solid var(--ln);border-radius:16px;background:rgba(5,8,15,.55);transition:transform .25s,border-color .3s}
+.cd:hover{border-color:var(--ac)}
+.cd h3{font-size:21px;margin:8px 0}
+.cd p{font-size:14.5px;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tabs button{font:500 14px 'IBM Plex Sans',sans-serif;color:var(--fg);background:rgba(10,16,30,.8);border:1px solid var(--ln);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{border-color:var(--c);box-shadow:0 0 24px -6px var(--c)}
+.tabs i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.eg{border-left:2px solid var(--am);padding:4px 0 4px 16px;color:#fff;margin-top:14px}
+.hot{font:500 12px 'IBM Plex Mono',monospace;color:var(--am);letter-spacing:.1em}
+.ct{display:flex;flex-direction:column;margin:20px 0}
+.ct a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid var(--ln);text-decoration:none;font:500 clamp(18px,2.4vw,26px) 'Space Grotesk',sans-serif;transition:padding .3s,color .3s}
+.ct a:last-child{border-bottom:1px solid var(--ln)}
+.ct a:hover{color:var(--ac);padding-left:12px}
+.ct small{font:400 13px 'IBM Plex Mono',monospace;color:var(--mut);align-self:center}
+form{display:grid;gap:12px}
+input,select,textarea{font:inherit;color:var(--fg);background:rgba(5,8,15,.7);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac)}
+footer{padding:50px 5vw 90px;border-top:1px solid var(--ln);background:rgba(5,8,15,.9);display:flex;flex-wrap:wrap;gap:40px;font-size:14.5px;color:var(--mut)}
+footer div{display:flex;flex-direction:column;gap:6px;min-width:160px}
+footer a{text-decoration:none}footer a:hover{color:var(--ac)}
+@media(max-width:860px){nav{display:none}header{justify-content:space-between}.sec{align-items:flex-end}.pn{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.ln span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="ld"><div class="mo">Crion · Loading twin</div><div id="cn">000</div></div>
+<div id="pg"></div><div id="cu"></div><canvas id="gl" aria-hidden="true"></canvas>
+<div id="ch" class="mo">01 / 07 · Intro</div>
+
+<header>
+<a class="lg" href="#top">CRI<i>O</i>N</a>
+<nav aria-label="Main">
+<a href="#platform">CLONOS</a><a href="#agents">AI Agents</a><a href="#products">Products</a><a href="#industries">Industries</a>
+<a href="https://criontech.com/pricing/" target="_blank" rel="noopener">Pricing</a><a href="https://criontech.com/about-us/" target="_blank" rel="noopener">About</a>
+</nav>
+<a class="bt" href="#contact">Book a demo</a>
+</header>
+
+<main>
+<section class="sec" id="top"><div>
+<div class="mo rv in">● Agentic digital twin platform</div>
+<h1 style="margin:22px 0"><span class="ln"><span style="--d:.1s">Your plant,</span></span><span class="ln"><span style="--d:.25s">alive in 3D.</span></span><span class="ln"><span class="ac" style="--d:.4s">Watched by AI.</span></span></h1>
+<p style="max-width:540px;font-size:19px">CLONOS joins your CMMS, SCADA and sensors into one live 3D twin. AI agents watch every asset and draft the fix. Your team approves.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+<a class="bt" href="#contact">Book a demo</a>
+<a class="bt g" href="tel:+916380142396">Call +91 63801 42396</a></div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div>Digital Twin<b>◆</b>Predictive Maintenance<b>◆</b>AR Assist<b>◆</b>VR Training<b>◆</b>Condition Monitoring<b>◆</b>Remote Assets<b>◆</b>Digital Twin<b>◆</b>Predictive Maintenance<b>◆</b>AR Assist<b>◆</b>VR Training<b>◆</b>Condition Monitoring<b>◆</b>Remote Assets<b>◆</b></div></div>
+
+<section class="sec" id="platform"><div class="pn rv">
+<div class="mo">01 — What is CLONOS?</div>
+<h2>One live twin for every asset.</h2>
+<p>CLONOS is an advanced SaaS platform for maintenance and asset management. It uses IoT, AR and predictive analytics to streamline operations, improve asset reliability and cut downtime.</p>
+<p>By centralising asset data, automating workflows and monitoring in real time, it helps lower maintenance costs and keep you compliant. Want to reduce your Mean Time to Repair? Predictive diagnostics get repairs done faster.</p>
+<a class="bt g" href="https://criontech.com/products/saas-platform/" target="_blank" rel="noopener">Explore the platform →</a>
+</div></section>
+
+<section class="sec r" id="agents"><div class="pn rv">
+<div class="mo">02 — AI agents</div>
+<h2>Five specialists. None act without your OK.</h2>
+<div class="tabs" id="tb" role="tablist"></div>
+<div id="ap" role="tabpanel" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="how"><div class="pn w rv">
+<div class="mo">03 — How it works</div>
+<h2>From scattered records to a plant that explains itself.</h2>
+<div class="gr">
+<div class="cd"><div class="mo">01</div><h3>Connect</h3><p>Maximo, SAP PM, SCADA, OPC UA, historians and IoT sensors. Read-only by default.</p></div>
+<div class="cd"><div class="mo">02</div><h3>Twin</h3><p>Your plant in 3D from CAD, laser scans or photos, with records and live values on every asset.</p></div>
+<div class="cd"><div class="mo">03</div><h3>Agents</h3><p>AI agents watch around the clock, detect drift, explain the cause and draft the response.</p></div>
+<div class="cd"><div class="mo">04</div><h3>Act and learn</h3><p>Approved actions become work orders. Every outcome sharpens the next prediction.</p></div>
+</div></div></section>
+
+<section class="sec r" id="products"><div class="pn w rv">
+<div class="mo">04 — Products</div>
+<h2>Everything the agents work with.</h2>
+<div class="gr">
+<a class="cd" href="https://criontech.com/products/saas-platform/" target="_blank" rel="noopener"><h3>Clonos SaaS Platform</h3><p>Manage, optimise and monitor assets and maintenance in one cloud platform.</p></a>
+<a class="cd" href="https://criontech.com/products/3D-twin/" target="_blank" rel="noopener"><h3>Clonos 3D Twin</h3><p>Interact with your assets in realistic 3D with real-time insights.</p></a>
+<a class="cd" href="https://criontech.com/products/vr-ots/" target="_blank" rel="noopener"><h3>Clonos VR OTS</h3><p>Immersive VR training simulations that anticipate and prevent issues.</p></a>
+<a class="cd" href="https://criontech.com/products/ar-assist/" target="_blank" rel="noopener"><h3>Clonos AR Assist</h3><p>Real-time AR guidance for accurate, efficient maintenance tasks.</p></a>
+<a class="cd" href="https://criontech.com/products/process-management/" target="_blank" rel="noopener"><h3>Process Management</h3><p>KPI-driven work instructions and real-time data for every shift.</p></a>
+</div></div></section>
+
+<section class="sec" id="industries"><div class="pn rv">
+<div class="mo">05 — Industries</div>
+<h2>Built for real plants.</h2>
+<div class="gr" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+<div class="cd"><h3>Automotive</h3><p>Paint shop twins, test beds</p></div>
+<div class="cd"><h3>Pharma</h3><p>Validated logs, audit trails</p></div>
+<div class="cd"><h3>Food &amp; Dairy</h3><p>CIP, cold chain assets</p></div>
+<div class="cd"><h3>Glass &amp; Steel</h3><p>Furnaces, kilns, energy</p></div>
+<div class="cd"><h3>Oil &amp; Gas</h3><p>Rotating equipment, drills</p></div>
+<div class="cd"><h3>Facilities</h3><p>HVAC, lifts, DG sets</p></div>
+</div>
+<p style="margin-top:20px"><a class="ac" href="https://criontech.com/resources/brochures/" target="_blank" rel="noopener">Download brochures →</a></p>
+</div></section>
+
+<section class="sec r" id="contact"><div class="pn w rv">
+<div class="mo">06 — Contact</div>
+<h2>See your plant as a live twin.</h2>
+<p>In 20 minutes we’ll show CLONOS on a plant like yours and map a pilot for one line or one site.</p>
+<div class="ct">
+<a href="tel:+916380142396" target="_blank" rel="noopener">+91 63801 42396 <small>CALL</small></a>
+<a href="mailto:vishnuvardhan@criontech.com" target="_blank" rel="noopener">vishnuvardhan@criontech.com <small>EMAIL</small></a>
+<a href="https://wa.me/916380142396?text=Hi%20Crion%2C%20I%27d%20like%20a%20CLONOS%20demo." target="_blank" rel="noopener">WhatsApp chat <small>MESSAGE</small></a>
+<a href="https://www.google.com/maps/search/?api=1&query=Crion+Technologies+IITM+Research+Park+Kanagam+Rd+Chennai+600113" target="_blank" rel="noopener">IITM Research Park, Chennai <small>MAP</small></a>
+</div>
+<form id="f">
+<input name="name" placeholder="Name" required autocomplete="name">
+<input name="email" type="email" placeholder="Work email" required autocomplete="email">
+<input name="company" placeholder="Company" required autocomplete="organization">
+<select name="goal"><option>Reduce downtime</option><option>3D twin of my plant</option><option>AR / VR training</option><option>Energy and quality</option></select>
+<button class="bt" type="submit">Book my demo</button>
+<small style="color:var(--mut)" id="fm">Opens your email app with the details filled in.</small>
+</form>
+</div></section>
+</main>
+
+<footer>
+<div><b style="color:var(--fg)">Crion Technologies</b>IITM Research Park, 32, Kanagam Rd,<br>Tharamani, Chennai 600113</div>
+<div><b style="color:var(--fg)">Products</b><a href="https://criontech.com/products/saas-platform/" target="_blank" rel="noopener">SaaS Platform</a><a href="https://criontech.com/products/3D-twin/" target="_blank" rel="noopener">3D Twin</a><a href="https://criontech.com/products/vr-ots/" target="_blank" rel="noopener">VR OTS</a><a href="https://criontech.com/products/ar-assist/" target="_blank" rel="noopener">AR Assist</a><a href="https://criontech.com/products/process-management/" target="_blank" rel="noopener">Process Management</a></div>
+<div><b style="color:var(--fg)">Company</b><a href="https://criontech.com/about-us/" target="_blank" rel="noopener">About us</a><a href="https://criontech.com/careers/" target="_blank" rel="noopener">Careers</a><a href="https://criontech.com/partners/unity/" target="_blank" rel="noopener">Unity partnership</a><a href="https://criontech.com/pricing/" target="_blank" rel="noopener">Pricing</a><a href="https://criontech.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></div>
+<div>© Crion Technologies. All rights reserved.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cu=$('#cu');
+let mx=0,my=0;
+addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px'});
+document.addEventListener('mouseover',e=>cu.classList.toggle('h',!!e.target.closest('a,button,.cd')));
+$$('.bt').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+$$('.cd').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`});c.addEventListener('mouseleave',()=>c.style.transform='')});
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+// loader
+const t0=performance.now();
+(function tk(t){const n=rm?100:Math.min(100,(t-t0)/16);$('#cn').textContent=String(Math.floor(n)).padStart(3,'0');if(n<100)requestAnimationFrame(tk);else{$('#ld').classList.add('out');document.body.classList.add('go')}})(t0);
+// agents
+const A=[
+{n:'Maintenance',c:'#FFB547',s:'Catches failures before they happen',w:'Vibration, temperature, run-hours and alarms, plus full work-order history.',e:'Pump P-204 bearing temperature is up 9 °C in 6 hours. Work order drafted, bearing kit reserved. Approve?'},
+{n:'Operations',c:'#3BE0FF',s:'Keeps every line on target',w:'Process values, setpoints, throughput and OEE across lines and shifts.',e:'Line 2 OEE dropped 14 points. Most of it is oven 3 downtime from fan FN-3 trips. Show them on the twin?'},
+{n:'Quality',c:'#B48CFF',s:'Spots drift before it becomes a reject',w:'Process parameters linked to quality results, batch by batch.',e:'Oven 2 exit temperature is 4 °C above its usual band. Check the burner tuning?'},
+{n:'Energy',c:'#5EF2B4',s:'Finds the waste you cannot see',w:'Energy per unit of output, idle running and utility loads.',e:'Compressors C-2 and C-3 ran unloaded for 5 hours. Add an auto-stop rule?'},
+{n:'Knowledge',c:'#FF8FB1',s:'Answers technicians in plain language',w:'Manuals, SOPs, job plans and every past failure on your assets.',e:'To reset the FN-3 interlock, follow SOP 14 steps 3 to 6. Want the AR guide on your tablet?'}];
+let ai=0,hotC=A[0].c;
+function ag(){$('#tb').innerHTML=A.map((a,i)=>`<button role="tab" aria-selected="${i==ai}" style="--c:${a.c}" data-i="${i}"><i></i>${a.n}</button>`).join('');
+const a=A[ai];$('#ap').innerHTML=`<h3 style="font-size:26px;color:${a.c}">${a.n} Agent</h3><p style="margin:8px 0">${a.s}.</p><p><b style="color:#fff">Watches:</b> ${a.w}</p><div class="hot">EXAMPLE MESSAGE</div><div class="eg">${a.e}</div>`;hotC=a.c;if(window.setHot)setHot(a.c)}
+$('#tb').onclick=e=>{const b=e.target.closest('button');if(b){ai=+b.dataset.i;ag()}};
+// form -> mailto
+$('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const u='mailto:vishnuvardhan@criontech.com?subject='+encodeURIComponent('Demo request: '+d.get('company'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company')}\nGoal: ${d.get('goal')}`);window.open(u,'_blank');$('#fm').textContent='If nothing opened, email vishnuvardhan@criontech.com directly.'};
+// 3D
+const SEC=$$('.sec'),NM=['Intro','CLONOS','AI agents','How it works','Products','Industries','Contact'];
+if(window.THREE){
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,200);
+R.setPixelRatio(Math.min(devicePixelRatio,2));S.fog=new THREE.FogExp2(0x05080F,.03);
+const G=new THREE.Group();S.add(G);
+const lm=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o});
+const wire=(g,c,o,x,y,z)=>{const m=new THREE.LineSegments(new THREE.EdgesGeometry(g),lm(c,o));m.position.set(x,y,z);G.add(m);return m};
+const gd=new THREE.GridHelper(80,80,0x1a2a55,0x0f1a33);gd.material.transparent=true;gd.material.opacity=.7;G.add(gd);
+[[-6,-2],[-3,-6],[4,-5],[7,-1]].forEach(p=>wire(new THREE.CylinderGeometry(1.1,1.1,3.6,18,3),0x4C8DFF,.75,p[0],1.8,p[1]));
+wire(new THREE.CylinderGeometry(.5,.5,7,10,6),0x3BE0FF,.75,2,3.5,-9);
+wire(new THREE.BoxGeometry(3,2,3,3,2,3),0x4C8DFF,.5,-9,1,3);wire(new THREE.BoxGeometry(3,3,3,3,3,3),0x4C8DFF,.5,9,1.5,4);
+const pump=wire(new THREE.CylinderGeometry(.7,.7,1.2,16),0xFFB547,1,0,.6,0);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.3,.02,8,64),new THREE.MeshBasicMaterial({color:0xFFB547,transparent:true,opacity:.8}));ring.rotation.x=Math.PI/2;ring.position.y=.6;G.add(ring);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const curves=[[V(-6,.4,-2),V(-6,.4,0),V(-.8,.4,0)],[V(-3,.4,-6),V(0,.4,-6),V(0,.4,-.8)],[V(.8,.4,0),V(4,.4,0),V(4,.4,-5)],[V(7,.4,-1),V(7,.4,1.5),V(.8,.4,.6)]].map(a=>new THREE.CatmullRomCurve3(a));
+const pk=[];
+curves.forEach((c,i)=>{G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(60)),lm(0x3BE0FF,.5)));for(let k=0;k<3;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),new THREE.MeshBasicMaterial({color:0x7FD8FF}));G.add(m);pk.push({m,c,o:k/3+i*.1})}});
+const N=700,pa=new Float32Array(N*3);for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*50;pa[i*3+1]=Math.random()*14;pa[i*3+2]=(Math.random()-.5)*50}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x7FD8FF,size:.07,transparent:true,opacity:.7}));G.add(pts);
+const orbs=A.map(a=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.15,12,12),new THREE.MeshBasicMaterial({color:a.c}));G.add(m);return m});
+window.setHot=c=>{ring.material.color.set(c);pump.material.color.set(c)};
+const P=[[0,4,14,0,1.5,0],[-11,6,8,-2,1.5,-3],[3.2,2.4,5.5,0,1,0],[0,17,3,0,0,-1],[11,5,11,4,1.5,-2],[6,3,-14,0,2,-4],[0,7,17,0,1,0]];
+const pos=V(0,4,14),look=V(0,1.5,0);let vis=.2,ci=0;
+function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+(function an(t){requestAnimationFrame(an);t*=.001;
+const y=scrollY+innerHeight*.5;let i=0;SEC.forEach((s,k)=>{if(s.offsetTop<=y)i=k});
+const a=SEC[i],b=SEC[i+1];let f=b?Math.min(1,(y-a.offsetTop)/(b.offsetTop-a.offsetTop)):0;f=f*f*(3-2*f);
+const p=P[i],q=P[Math.min(6,i+1)],L=(k)=>p[k]+(q[k]-p[k])*f;
+const lk=V(L(3),L(4),L(5)),k=C.aspect<1?1.5:1;
+const tp=V(L(0),L(1),L(2)).sub(lk).multiplyScalar(k).add(lk);tp.x+=mx*2.2;tp.y+=-my*1.2;
+pos.lerp(tp,.05);look.lerp(lk,.06);C.position.copy(pos);C.lookAt(look);
+G.rotation.y=Math.sin(t*.12)*.1;
+ring.scale.setScalar(1+Math.sin(t*3)*.08);ring.material.opacity=.5+Math.sin(t*3)*.3;pump.material.opacity=.7+Math.sin(t*3)*.3;
+pk.forEach(o=>o.m.position.copy(o.c.getPoint((t*.12+o.o)%1)));
+vis+=((i==2?1:.15)-vis)*.05;
+orbs.forEach((m,j)=>{const w=t*(.5+j*.12)+j*1.26;m.position.set(Math.cos(w)*(2.2+j*.2),.9+Math.sin(w*1.3)*.5+j*.15,Math.sin(w)*(2.2+j*.2));m.scale.setScalar(vis*(j==ai?1.8:1)+.01)});
+pts.rotation.y=t*.01;
+R.render(S,C);
+const c=Math.min(6,Math.round(i+f));if(c!=ci||!t){ci=c;$('#ch').textContent=`0${c+1} / 07 · ${NM[c]}`}
+$('#pg').style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`;
+})(0)}
+ag();
+</script>
+</body>
+</html>
